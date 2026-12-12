@@ -1,0 +1,38 @@
+# Set bloglistToken to a token returned by the local /api/login endpoint.
+
+GET http://localhost:3003/api/blogs
+
+###
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+Authorization: Bearer {{bloglistToken}}
+
+{
+  "title": "Oldest Game Ever...",
+  "author": "Jocj Lowery",
+  "url": "https://111.com/221",
+  "likes": 1
+}
+
+###
+DELETE  http://localhost:3003/api/blogs/69b20294e5abb84a3176fd80
+Authorization: Bearer {{bloglistToken}}
+
+###
+PUT http://localhost:3003/api/blogs/69b20294e5abb84a3176fd80
+Content-Type: application/json
+Authorization: Bearer {{bloglistToken}}
+
+{
+  "title": "BRAND NEW TITLE",
+  "likes": 22
+}
+
+###
+POST http://localhost:3003/api/blogs/69bc63efd93db7c26f7d4e71/comments
+Content-Type: application/json
+Authorization: Bearer {{bloglistToken}}
+
+{
+  "content": "This is my new comment on another post!"
+}
